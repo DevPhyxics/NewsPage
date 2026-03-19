@@ -1,0 +1,66 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Register</h2>
+                    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+                        <!-- Username Input -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input id="username" type="text" class="form-control" formControlName="username" required
+                                placeholder="Enter your username" />
+                            <div *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched"
+                                class="invalid-feedback d-block">
+                                <small *ngIf="registerForm.get('username')?.hasError('required')">Username is
+                                    required.</small>
+                                <small *ngIf="registerForm.get('username')?.hasError('invalidUsername')">Username must
+                                    only contain letters with no spaces.</small>
+                            </div>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input id="password" type="password" class="form-control" formControlName="password"
+                                required placeholder="Enter your password" />
+                            <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+                                class="invalid-feedback d-block">
+                                <small>Password is required and must be at least 6 characters long.</small>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password Input -->
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input id="confirmPassword" type="password" class="form-control"
+                                formControlName="confirmPassword" required placeholder="Confirm your password" />
+                            <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched"
+                                class="invalid-feedback d-block">
+                                <small>Confirmation password is required.</small>
+                            </div>
+                            <div *ngIf="registerForm.get('confirmPassword')?.dirty && !passwordsMatch() && registerForm.get('confirmPassword')?.touched"
+                                class="invalid-feedback d-block">
+                                <small>Passwords must match.</small>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-primary w-100" [disabled]="registerForm.invalid">
+                                Register
+                            </button>
+                        </div>
+
+                        <!-- Error Message -->
+                        <div *ngIf="errorMessage" class="alert alert-danger">
+                            <p>{{ errorMessage }}</p>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

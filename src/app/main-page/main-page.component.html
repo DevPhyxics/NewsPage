@@ -1,0 +1,13 @@
+<div class="news-container" *ngFor="let newsItem of newsList">
+    <div class="news-item">
+        <div class="d-flex justify-content-between border-bottom">
+            <h2>{{ newsItem.title }}</h2>
+
+        </div>
+        <markdown [data]="newsItem.content"></markdown>
+        <div class="col-12 d-flex flex-row-reverse">
+            <span class="badge col-2 float-right bg-primary m-1">Created By: {{ newsItem.username }}</span>
+            <span class="badge col-2 float-right bg-secondary m-1 "> {{ formatDate(newsItem.created) }}</span>
+        </div>
+    </div>
+</div>

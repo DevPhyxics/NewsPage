@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light px-3">
+    <div class="container-fluid">
+        <!-- Left Buttons -->
+        <div class="d-flex align-items-center">
+            <a routerLink="/" class="navbar-brand me-3">Newy</a>
+            <ul class="navbar-nav d-flex flex-row">
+                <li class="nav-item me-2">
+                    <a routerLink="/" class="btn btn-outline-dark">Home</a>
+                </li>
+                <li *ngIf="isAuthenticated" class="nav-item me-2">
+                    <a routerLink="/create" class="btn btn-outline-dark">Create News</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Buttons -->
+        <div class="d-flex align-items-center">
+            <ul class="navbar-nav d-flex flex-row align-items-center mb-0">
+                <li *ngIf="!isAuthenticated" class="nav-item me-2">
+                    <a routerLink="/login" class="btn btn-outline-dark">Log In</a>
+                </li>
+                <li *ngIf="isAuthenticated" class="nav-item me-2">
+                    <div class="d-flex align-items-center border rounded p-1 profile" style="width: 200px;">
+                        <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center"
+                            style="width: 30px; height: 30px;">
+                            <span class="text-white fw-bold">{{name.charAt(0).toUpperCase()}}</span>
+                        </div>
+                        <div class="ms-3">
+                            <span class="fs-6 fw-bold text-black">{{name}}</span>
+                        </div>
+                    </div>
+                </li>
+                <li *ngIf="isAuthenticated" class="nav-item">
+                    <a (click)="logOut()" class="btn btn-outline-dark">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
